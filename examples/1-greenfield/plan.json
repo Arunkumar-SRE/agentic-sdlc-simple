@@ -1,0 +1,114 @@
+[
+  {
+    "id": "design_architecture",
+    "title": "Design components, data model and scaling path",
+    "agent": "architect",
+    "depends_on": [],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 1,
+    "seconds": 0.0,
+    "error": null
+  },
+  {
+    "id": "define_api_contract",
+    "title": "Define the REST API contract",
+    "agent": "architect",
+    "depends_on": [
+      "design_architecture"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 2,
+    "seconds": 0.001,
+    "error": null
+  },
+  {
+    "id": "generate_service_code",
+    "title": "Generate the service code",
+    "agent": "codegen",
+    "depends_on": [
+      "define_api_contract"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 3,
+    "seconds": 0.005,
+    "error": null
+  },
+  {
+    "id": "generate_tests",
+    "title": "Generate unit, integration and contract tests",
+    "agent": "testgen",
+    "depends_on": [
+      "define_api_contract"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 3,
+    "seconds": 0.003,
+    "error": null
+  },
+  {
+    "id": "write_docs",
+    "title": "Write the service README",
+    "agent": "docwriter",
+    "depends_on": [
+      "design_architecture"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 2,
+    "seconds": 0.001,
+    "error": null
+  },
+  {
+    "id": "validate",
+    "title": "Compile, scan, run tests and check the API contract",
+    "agent": "validator",
+    "depends_on": [
+      "generate_service_code",
+      "generate_tests"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 4,
+    "seconds": 1.792,
+    "error": null
+  },
+  {
+    "id": "risk_review",
+    "title": "List risks, trade-offs and the validation approach",
+    "agent": "reviewer",
+    "depends_on": [
+      "validate",
+      "write_docs"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 5,
+    "seconds": 0.0,
+    "error": null
+  },
+  {
+    "id": "release_gate",
+    "title": "Human approval of the generated change",
+    "agent": "gate",
+    "depends_on": [
+      "risk_review"
+    ],
+    "needs_approval": true,
+    "status": "done",
+    "attempts": 1,
+    "wave": 6,
+    "seconds": 0.0,
+    "error": null
+  }
+]

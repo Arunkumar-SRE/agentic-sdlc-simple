@@ -1,0 +1,26 @@
+{"ts": 1797259580.371, "event": "requirement_analyzed", "scenario": "greenfield", "domain": "url_shortener", "ambiguities": 5, "blocking": 0}
+{"ts": 1797259580.372, "event": "plan_created", "tasks": ["design_architecture", "define_api_contract", "generate_service_code", "generate_tests", "write_docs", "validate", "risk_review", "release_gate"]}
+{"ts": 1797259580.372, "event": "gate", "gate": "plan", "approved": true, "by": "auto-approved by policy flag --auto-approve"}
+{"ts": 1797259580.372, "event": "task_started", "task": "design_architecture", "agent": "architect", "wave": 1, "attempt": 1}
+{"ts": 1797259580.372, "event": "task_done", "task": "design_architecture", "result": "architecture, data model and scaling path written to docs/DESIGN.md", "seconds": 0.0}
+{"ts": 1797259580.374, "event": "task_started", "task": "define_api_contract", "agent": "architect", "wave": 2, "attempt": 1}
+{"ts": 1797259580.374, "event": "task_started", "task": "write_docs", "agent": "docwriter", "wave": 2, "attempt": 1}
+{"ts": 1797259580.375, "event": "task_done", "task": "define_api_contract", "result": "7 endpoints agreed in api/contract.json", "seconds": 0.001}
+{"ts": 1797259580.375, "event": "task_done", "task": "write_docs", "result": "service README written", "seconds": 0.001}
+{"ts": 1797259580.375, "event": "task_started", "task": "generate_service_code", "agent": "codegen", "wave": 3, "attempt": 1}
+{"ts": 1797259580.376, "event": "task_started", "task": "generate_tests", "agent": "testgen", "wave": 3, "attempt": 1}
+{"ts": 1797259580.38, "event": "task_done", "task": "generate_tests", "result": "integration tests written, plus 7 contract tests", "seconds": 0.004}
+{"ts": 1797259580.38, "event": "task_done", "task": "generate_service_code", "result": "10 files generated (demo fault: expiry check left out)", "seconds": 0.005}
+{"ts": 1797259580.381, "event": "task_started", "task": "validate", "agent": "validator", "wave": 4, "attempt": 1}
+{"ts": 1797259582.3, "event": "task_error", "task": "validate", "error_type": "RepairNeeded", "error": "1 validation failure(s)"}
+{"ts": 1797259582.3, "event": "repair_started", "round": 1, "by": "validate", "rerun": ["generate_service_code"], "feedback": ["test failed: tests/test_api.py::test_expired_link_returns_410"]}
+{"ts": 1797259582.3, "event": "task_started", "task": "generate_service_code", "agent": "codegen", "wave": 5, "attempt": 2}
+{"ts": 1797259582.303, "event": "task_done", "task": "generate_service_code", "result": "10 files regenerated using 1 validator finding(s)", "seconds": 0.002}
+{"ts": 1797259582.303, "event": "task_started", "task": "validate", "agent": "validator", "wave": 6, "attempt": 2}
+{"ts": 1797259584.19, "event": "task_done", "task": "validate", "result": "all checks passed (19 tests)", "seconds": 1.886}
+{"ts": 1797259584.19, "event": "task_started", "task": "risk_review", "agent": "reviewer", "wave": 7, "attempt": 1}
+{"ts": 1797259584.191, "event": "task_done", "task": "risk_review", "result": "5 risks and 3 trade-offs recorded", "seconds": 0.0}
+{"ts": 1797259584.191, "event": "gate", "gate": "release_gate", "approved": true, "by": "auto-approved by policy flag --auto-approve"}
+{"ts": 1797259584.191, "event": "task_started", "task": "release_gate", "agent": "gate", "wave": 8, "attempt": 1}
+{"ts": 1797259584.191, "event": "task_done", "task": "release_gate", "result": "release approved (auto-approved by policy flag --auto-approve)", "seconds": 0.0}
+{"ts": 1797259584.191, "event": "run_finished", "outcome": "completed"}

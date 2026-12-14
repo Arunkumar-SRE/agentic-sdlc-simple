@@ -1,0 +1,56 @@
+[
+  {
+    "method": "post",
+    "path": "/api/v1/urls",
+    "success": 201,
+    "errors": [
+      409,
+      422,
+      429,
+      503
+    ]
+  },
+  {
+    "method": "get",
+    "path": "/{short_code}",
+    "success": 302,
+    "errors": [
+      404,
+      410
+    ]
+  },
+  {
+    "method": "get",
+    "path": "/api/v1/urls/{short_code}/analytics",
+    "success": 200,
+    "errors": [
+      404
+    ]
+  },
+  {
+    "method": "get",
+    "path": "/health",
+    "success": 200,
+    "errors": []
+  },
+  {
+    "method": "get",
+    "path": "/ready",
+    "success": 200,
+    "errors": [
+      503
+    ]
+  },
+  {
+    "method": "get",
+    "path": "/metrics",
+    "success": 200,
+    "errors": []
+  },
+  {
+    "method": "get",
+    "path": "/ops/golden-signals",
+    "success": 200,
+    "errors": []
+  }
+]

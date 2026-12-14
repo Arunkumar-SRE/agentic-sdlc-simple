@@ -1,0 +1,128 @@
+[
+  {
+    "id": "analyze_codebase",
+    "title": "Map modules, APIs and data stores of the existing code",
+    "agent": "codebase",
+    "depends_on": [],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 1,
+    "seconds": 0.018,
+    "error": null
+  },
+  {
+    "id": "impact_analysis",
+    "title": "Find impacted modules, APIs and data flows",
+    "agent": "codebase",
+    "depends_on": [
+      "analyze_codebase"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 2,
+    "seconds": 0.001,
+    "error": null
+  },
+  {
+    "id": "design_change",
+    "title": "Design a backward-compatible change and API delta",
+    "agent": "architect",
+    "depends_on": [
+      "impact_analysis"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 3,
+    "seconds": 0.0,
+    "error": null
+  },
+  {
+    "id": "generate_service_code",
+    "title": "Apply the code change to a copy of the repo",
+    "agent": "codegen",
+    "depends_on": [
+      "design_change"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 4,
+    "seconds": 0.003,
+    "error": null
+  },
+  {
+    "id": "generate_tests",
+    "title": "Write tests for the new behaviour and the bug fix",
+    "agent": "testgen",
+    "depends_on": [
+      "design_change"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 4,
+    "seconds": 0.002,
+    "error": null
+  },
+  {
+    "id": "write_docs",
+    "title": "Write change notes",
+    "agent": "docwriter",
+    "depends_on": [
+      "design_change"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 4,
+    "seconds": 0.002,
+    "error": null
+  },
+  {
+    "id": "validate",
+    "title": "Compile, scan, run tests and check the API contract",
+    "agent": "validator",
+    "depends_on": [
+      "generate_service_code",
+      "generate_tests"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 5,
+    "seconds": 1.972,
+    "error": null
+  },
+  {
+    "id": "risk_review",
+    "title": "List risks, trade-offs and the validation approach",
+    "agent": "reviewer",
+    "depends_on": [
+      "validate",
+      "write_docs"
+    ],
+    "needs_approval": false,
+    "status": "done",
+    "attempts": 1,
+    "wave": 6,
+    "seconds": 0.0,
+    "error": null
+  },
+  {
+    "id": "release_gate",
+    "title": "Human approval of the generated change",
+    "agent": "gate",
+    "depends_on": [
+      "risk_review"
+    ],
+    "needs_approval": true,
+    "status": "done",
+    "attempts": 1,
+    "wave": 7,
+    "seconds": 0.0,
+    "error": null
+  }
+]

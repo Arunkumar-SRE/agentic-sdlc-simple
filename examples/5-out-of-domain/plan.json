@@ -1,0 +1,14 @@
+[
+  {
+    "id": "clarify_requirement",
+    "title": "Ask the requester to resolve blocking ambiguities",
+    "agent": "clarifier",
+    "depends_on": [],
+    "needs_approval": false,
+    "status": "blocked",
+    "attempts": 1,
+    "wave": 1,
+    "seconds": 0.001,
+    "error": "1 question(s) for the requester in docs/CLARIFICATIONS.md"
+  }
+]
